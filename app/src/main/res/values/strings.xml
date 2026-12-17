@@ -1,4 +1,149 @@
 <resources>
-    <string name="app_name">Template</string>
-    <string name="launcher_name">Template</string>
+    <string name="app_name">Phone Guardian</string>
+    <string name="launcher_name">Phone Guardian</string>
+
+    <!-- Navigasi -->
+    <string name="tab_dashboard">Dasbor</string>
+    <string name="tab_apps">Aplikasi</string>
+    <string name="tab_log">Log</string>
+    <string name="tab_settings">Setelan</string>
+    <string name="refresh_data">Perbarui data</string>
+
+    <!-- Shizuku -->
+    <string name="shizuku">Shizuku</string>
+    <string name="shizuku_active">Terhubung sebagai shell</string>
+    <string name="shizuku_no_permission">Izin belum diberikan</string>
+    <string name="shizuku_inactive">Shizuku tidak aktif</string>
+    <string name="shizuku_status_active">Aktif</string>
+    <string name="shizuku_status_permission">Perlu izin</string>
+    <string name="shizuku_status_inactive">Nonaktif</string>
+    <string name="shizuku_active_desc">Phone Guardian bisa mengelola aplikasi dan membaca proses sistem.</string>
+    <string name="shizuku_permission_desc">Berikan izin agar Phone Guardian bisa menghentikan, menonaktifkan, dan mengaktifkan aplikasi.</string>
+    <string name="shizuku_inactive_desc">Aktifkan Shizuku lewat Wireless debugging atau root, lalu buka kembali aplikasi ini.</string>
+    <string name="shizuku_request_permission">Minta izin</string>
+    <string name="shizuku_open">Buka Shizuku</string>
+    <string name="shizuku_not_running">Shizuku belum aktif. Jalankan Shizuku terlebih dahulu.</string>
+    <string name="shizuku_not_ready">Shizuku belum siap atau izin belum diberikan.</string>
+    <string name="shizuku_permission_granted">Izin Shizuku diberikan.</string>
+    <string name="shizuku_permission_denied">Izin Shizuku ditolak.</string>
+    <string name="shizuku_permission_failed">Gagal meminta izin: %1$s</string>
+    <string name="shizuku_app_missing">Aplikasi Shizuku tidak ditemukan.</string>
+
+    <!-- Dasbor -->
+    <string name="device_condition">Kondisi perangkat</string>
+    <string name="condition_loading">Mengumpulkan data…</string>
+    <string name="condition_good">Perangkat dalam kondisi baik</string>
+    <string name="condition_warm">Perangkat cukup hangat — kurangi beban</string>
+    <string name="condition_hot">Perangkat panas — segera dinginkan</string>
+    <string name="condition_ram">RAM hampir penuh — tutup aplikasi berat</string>
+    <string name="battery">Baterai</string>
+    <string name="battery_charging">Sedang diisi</string>
+    <string name="battery_not_charging">Tidak diisi</string>
+    <string name="thermal">Termal</string>
+    <string name="thermal_normal">Normal</string>
+    <string name="thermal_light">Ringan</string>
+    <string name="thermal_moderate">Sedang</string>
+    <string name="thermal_severe">Berat</string>
+    <string name="thermal_critical">Kritis</string>
+    <string name="thermal_emergency">Darurat</string>
+    <string name="thermal_shutdown">Mematikan</string>
+    <string name="ram">RAM</string>
+    <string name="ram_used">%1$s terpakai dari %2$s</string>
+    <string name="swap">Swap</string>
+    <string name="swap_used">%1$s terpakai dari %2$s</string>
+    <string name="swap_none">Tidak tersedia</string>
+    <string name="cpu">CPU</string>
+    <string name="cpu_usage">%1$d%% · %2$d inti</string>
+    <string name="cpu_unknown">Menghitung…</string>
+    <string name="uptime">Waktu aktif</string>
+    <string name="top_processes">Proses teratas</string>
+    <string name="top_processes_desc">CPU dan memori, diperbarui tiap 10 detik</string>
+    <string name="top_processes_need_shizuku">Berikan izin Shizuku untuk melihat proses aplikasi lain.</string>
+    <string name="top_processes_empty">Belum ada data proses.</string>
+    <string name="top_processes_error">Gagal membaca proses: %1$s</string>
+    <string name="process_pid">PID %1$d</string>
+
+    <!-- Aplikasi -->
+    <string name="search_apps">Cari aplikasi atau paket…</string>
+    <string name="clear_search">Hapus pencarian</string>
+    <string name="filter_all">Semua</string>
+    <string name="filter_user">Pengguna</string>
+    <string name="filter_system">Sistem</string>
+    <string name="filter_disabled">Nonaktif</string>
+    <string name="apps_count">%1$d aplikasi</string>
+    <string name="apps_empty">Tidak ada aplikasi yang cocok.</string>
+    <string name="apps_need_shizuku">Status nonaktif mungkin belum akurat tanpa Shizuku.</string>
+    <string name="app_active">Aktif</string>
+    <string name="app_disabled">Nonaktif</string>
+    <string name="app_protected_desc">Aplikasi inti dilindungi dan tidak bisa dihentikan atau dinonaktifkan.</string>
+    <string name="action_force_stop">Hentikan paksa</string>
+    <string name="action_disable">Nonaktifkan</string>
+    <string name="action_enable">Aktifkan</string>
+    <string name="action_revert">Pulihkan</string>
+    <string name="action_more">Tindakan lainnya</string>
+    <string name="confirm_force_stop_title">Hentikan paksa aplikasi?</string>
+    <string name="confirm_force_stop_desc">%1$s (%2$s) akan dihentikan. Data tidak dihapus, tetapi aplikasi bisa berjalan lagi otomatis.</string>
+    <string name="confirm_disable_title">Nonaktifkan aplikasi?</string>
+    <string name="confirm_disable_desc">%1$s (%2$s) akan dinonaktifkan untuk pengguna ini. Kamu bisa mengaktifkannya kembali dari tab Log.</string>
+    <string name="confirm_enable_title">Aktifkan aplikasi?</string>
+    <string name="confirm_enable_desc">%1$s (%2$s) akan diaktifkan kembali.</string>
+    <string name="confirm_yes">Ya, lanjutkan</string>
+    <string name="cancel">Batal</string>
+    <string name="action_success_stop">%1$s dihentikan paksa.</string>
+    <string name="action_success_disable">%1$s dinonaktifkan.</string>
+    <string name="action_success_enable">%1$s diaktifkan.</string>
+    <string name="action_failed">Gagal: %1$s</string>
+    <string name="action_failed_code">Kode keluar %1$d</string>
+    <string name="action_protected_error">%1$s dilindungi dan tidak bisa dihentikan atau dinonaktifkan.</string>
+    <string name="action_busy">Tunggu tindakan sebelumnya selesai.</string>
+    <string name="package_invalid">Nama paket tidak valid.</string>
+
+    <!-- Log -->
+    <string name="log_title">Riwayat tindakan</string>
+    <string name="log_count">%1$d tindakan tercatat</string>
+    <string name="log_empty">Belum ada tindakan. Tindakan yang kamu lakukan akan muncul di sini.</string>
+    <string name="log_restore_all">Pulihkan semua (%1$d)</string>
+    <string name="log_clear">Bersihkan log</string>
+    <string name="log_reverted">Dipulihkan</string>
+    <string name="log_success">Berhasil</string>
+    <string name="log_failed">Gagal</string>
+    <string name="log_confirm_restore_title">Pulihkan semua aplikasi?</string>
+    <string name="log_confirm_restore_desc">%1$d aplikasi yang dinonaktifkan lewat Phone Guardian akan diaktifkan kembali.</string>
+    <string name="log_confirm_clear_title">Bersihkan riwayat?</string>
+    <string name="log_confirm_clear_desc">Seluruh riwayat akan dihapus. Aplikasi yang sedang nonaktif tidak otomatis diaktifkan.</string>
+    <string name="log_confirm_revert_title">Pulihkan tindakan ini?</string>
+    <string name="log_confirm_revert_desc">Tindakan pada %1$s akan dibatalkan dengan perintah sebaliknya.</string>
+    <string name="log_restore_success">%1$d aplikasi diaktifkan kembali.</string>
+    <string name="log_restore_partial">%1$d berhasil, %2$d gagal.</string>
+    <string name="log_restore_empty">Tidak ada aplikasi yang perlu dipulihkan.</string>
+    <string name="log_cleared">Riwayat dibersihkan.</string>
+    <string name="log_revert_success">Tindakan dipulihkan.</string>
+    <string name="log_revert_failed">Gagal memulihkan: %1$s</string>
+    <string name="log_force_stop_revert">Buka aplikasi</string>
+
+    <!-- Setelan -->
+    <string name="settings_monitoring">Pemantauan</string>
+    <string name="settings_refresh_interval">Interval pembaruan</string>
+    <string name="settings_refresh_desc">Seberapa sering data perangkat diperbarui.</string>
+    <string name="settings_refresh_seconds">%1$d detik</string>
+    <string name="settings_temp_warning">Peringatan suhu</string>
+    <string name="settings_temp_desc">Tampilkan peringatan saat suhu baterai melewati batas ini.</string>
+    <string name="settings_temp_value">%1$d°C</string>
+    <string name="settings_security">Keamanan</string>
+    <string name="settings_protected">Aplikasi dilindungi</string>
+    <string name="settings_protected_desc">%1$d paket inti tidak bisa dihentikan atau dinonaktifkan.</string>
+    <string name="settings_show_protected">Lihat daftar</string>
+    <string name="settings_about">Tentang</string>
+    <string name="settings_version">Versi</string>
+    <string name="settings_shizuku_status">Status Shizuku</string>
+    <string name="settings_offline">Tanpa internet</string>
+    <string name="settings_offline_desc">Aplikasi ini tidak meminta izin internet.</string>
+    <string name="settings_privacy">Tanpa iklan &amp; analitik</string>
+    <string name="settings_privacy_desc">Semua data tersimpan di perangkat ini.</string>
+    <string name="settings_open_shizuku">Buka aplikasi Shizuku</string>
+    <string name="settings_protected_title">Paket yang dilindungi</string>
+    <string name="settings_protected_note">Tindakan hentikan paksa dan nonaktifkan diblokir untuk paket berikut.</string>
+    <string name="settings_connected">Terhubung</string>
+    <string name="settings_not_connected">Tidak terhubung</string>
+    <string name="close">Tutup</string>
 </resources>

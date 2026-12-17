@@ -1,4 +1,4 @@
-package com.example.template.ui.theme
+package com.ehan.phoneguardian.ui.theme
 
 import androidx.compose.ui.graphics.Color
 

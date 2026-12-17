@@ -41,17 +41,13 @@ val releaseSigningComplete = releaseSigning.size == signingKeys.size
 
 // Only tasks that actually package a release need signing. Unit tests, lint and
 // compilation for the release variant must keep working without a keystore.
-val releasePackagingTasks = setOf(
-    "assembleRelease",
-    "bundleRelease",
-    "installRelease",
-    "packageRelease",
-    "packageReleaseBundle",
-    "publishReleaseBundle",
-    "signReleaseBundle",
-)
+// Match by prefix + "Release" so flavored tasks (e.g. assembleProdRelease) work too.
+val releasePackagingPrefixes =
+    Regex("^(assemble|bundle|package|install|publish|sign)", RegexOption.IGNORE_CASE)
 val requestedTasks = gradle.startParameter.taskNames.map { it.substringAfterLast(':') }
-val requiresReleaseSigning = requestedTasks.any { it in releasePackagingTasks }
+val requiresReleaseSigning = requestedTasks.any { task ->
+    task.contains("Release", ignoreCase = true) && releasePackagingPrefixes.containsMatchIn(task)
+}
 
 // Android Studio's "Generate Signed Bundle / APK" wizard injects its own signing
 // configuration, so do not block it when RELEASE_* is not configured.
@@ -77,14 +73,15 @@ if (!hasInjectedSigning) {
 }
 
 android {
-    namespace = "com.example.template"
+    namespace = "com.ehan.phoneguardian"
     // Compose 1.12.x (BOM 2026.09.00) requires compileSdk 37.
     // targetSdk stays at 36, so runtime behavior is unchanged.
     compileSdk = 37
 
     defaultConfig {
-        applicationId = "com.example.template"
-        minSdk = 24
+        applicationId = "com.ehan.phoneguardian"
+        // Android 12 (MIUI 14) is the minimum supported release for this app.
+        minSdk = 31
         targetSdk = 36
         versionCode = 1
         versionName = "1.0"
@@ -105,8 +102,11 @@ android {
 
     buildTypes {
         debug {
-            applicationIdSuffix = ".debug"
-            versionNameSuffix = "-debug"
+            if (!providers.gradleProperty("noDebugSuffix").isPresent) {
+                applicationIdSuffix = ".debug"
+                versionNameSuffix = "-debug"
+                // Launcher label override lives in app/src/debug/res/values/strings.xml.
+            }
         }
 
         release {
@@ -156,13 +156,23 @@ tasks.withType<Test>().configureEach {
 
 dependencies {
     implementation(platform(libs.androidx.compose.bom))
+    implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.compose.material3)
+    implementation(libs.androidx.compose.material.icons.core)
     implementation(libs.androidx.compose.ui)
     implementation(libs.androidx.compose.ui.graphics)
     implementation(libs.androidx.compose.ui.tooling.preview)
 
-    // implementation(libs.androidx.compose.material.icons.core)
+    implementation(libs.androidx.lifecycle.runtime.ktx)
+    implementation(libs.androidx.lifecycle.viewmodel.compose)
+    implementation(libs.androidx.lifecycle.runtime.compose)
+    implementation(libs.kotlinx.coroutines.android)
+
+    // Shizuku shell access (no root required).
+    implementation(libs.shizuku.api)
+    implementation(libs.shizuku.provider)
+
     // implementation(libs.androidx.compose.material.icons.extended)
 
     // implementation(libs.androidx.media3.ui)

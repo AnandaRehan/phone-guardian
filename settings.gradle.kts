@@ -14,5 +14,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "Android-Compose-Template2"
+rootProject.name = "phone-guardian"
 include(":app")

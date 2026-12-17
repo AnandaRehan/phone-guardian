@@ -1,4 +1,4 @@
-package com.example.template.ui.theme
+package com.ehan.phoneguardian.ui.theme
 
 import android.app.Activity
 import android.os.Build
@@ -58,7 +58,7 @@ private val LightColorScheme = lightColorScheme(
 )
 
 @Composable
-fun TemplateTheme(
+fun PhoneGuardianTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
     dynamicColor: Boolean = true,
     content: @Composable () -> Unit

@@ -1,4 +1,4 @@
-package com.example.template
+package com.ehan.phoneguardian
 
 import org.junit.Assert.assertEquals
 import org.junit.Test
